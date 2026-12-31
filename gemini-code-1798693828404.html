@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tulip Bouquet</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 100%;
+      height: 100%;
+      background: #050505;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: "Consolas", "Courier New", monospace;
+    }
+    video {
+      width: 100vw;
+      height: 100vh;
+      object-fit: contain;
+      background: #050505;
+    }
+    #sound-btn {
+      position: fixed;
+      right: 16px;
+      bottom: 20px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 190, 190, 0.4);
+      background: rgba(20, 16, 18, 0.75);
+      color: #f6d7dc;
+      font-family: inherit;
+      font-size: 12px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <video id="vid" src="bunga.mp4" autoplay loop muted playsinline></video>
+  <button id="sound-btn" type="button">Nyalakan Lagu</button>
+
+  <script>
+    const vid = document.getElementById("vid");
+    const btn = document.getElementById("sound-btn");
+
+    btn.addEventListener("click", () => {
+      vid.muted = !vid.muted;
+      btn.textContent = vid.muted ? "Nyalakan Lagu" : "Bisukan";
+    });
+  </script>
+</body>
+</html>
